@@ -1,0 +1,23 @@
+schema_version: 1
+name: startup_smoke_test
+world:
+  terrain_mode: flat
+vehicle:
+  vehicle_json: audi
+  start:
+    latitude: 43.285134
+    longitude: -89.10192
+    heading_deg: 0.0
+simulation:
+  render: false
+  realtime_factor: 1.0
+  step_size_s: 0.002
+sensors: []
+objects: []
+driver_input:
+  mode: native
+feedback:
+  gating:
+    require_start_signal: false
+  custom_ground_truth:
+    enabled: false
