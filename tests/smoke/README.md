@@ -30,6 +30,11 @@ The execution-policy option applies only to this PowerShell process, not your
 saved Windows policy. No interactive container shell is needed. File paths are
 resolved relative to the script, so it can also be invoked by its absolute path.
 
+`run-smoke.ps1` calls the general launcher `run-docker-tests.ps1` with this test
+as its target; the steps below apply to both. The general launcher also puts the
+mock-perception package source on `PYTHONPATH` and uses a random `ROS_DOMAIN_ID`
+with discovery limited to the local machine, so test topics stay private.
+
 The launcher:
 
 1. Starts the existing container if stopped; it does not build or recreate it.

@@ -1,0 +1,48 @@
+# Integration fixture: mock object detection.
+# The vehicle faces north (+y in local east/north coordinates). Expected result:
+#   cone_ahead   - mock, 20 m straight ahead        -> detected at x~20, y~0
+#   cone_behind  - mock, 20 m behind                -> not detected (behind ego)
+#   box_ignored  - not a mock object, 15 m ahead    -> never detected
+schema_version: 1
+name: mock_perception_test
+world:
+  terrain_mode: flat
+vehicle:
+  vehicle_json: audi
+  start:
+    latitude: 43.285134
+    longitude: -89.10192
+    heading_deg: 0.0
+simulation:
+  render: false
+  realtime_factor: 1.0
+  step_size_s: 0.002
+sensors: []
+objects:
+  - name: cone_ahead
+    box_size: {x: 0.4, y: 0.4, z: 0.7}
+    placement_enu: {x: 0.0, y: 20.0, z: 0.0}
+    collidable: false
+    mock_perception:
+      mock: true
+      obj_class: 9
+      trigger_radius_m: 50.0
+      height_m: 0.7
+      width_m: 0.4
+  - name: cone_behind
+    box_size: {x: 0.4, y: 0.4, z: 0.7}
+    placement_enu: {x: 0.0, y: -20.0, z: 0.0}
+    collidable: false
+    mock_perception:
+      mock: true
+      obj_class: 7
+      trigger_radius_m: 50.0
+  - name: box_ignored
+    box_size: {x: 1.0, y: 1.0, z: 1.0}
+    placement_enu: {x: 2.0, y: 15.0, z: 0.0}
+    collidable: false
+driver_input:
+  mode: native
+feedback:
+  gating:
+    require_start_signal: false

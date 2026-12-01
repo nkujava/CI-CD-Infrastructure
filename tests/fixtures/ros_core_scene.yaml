@@ -1,0 +1,45 @@
+# Integration fixture: non-GPU publishers (clock, ground truth, GPS, IMU).
+# One Audi parked on flat ground facing north; no driver input is sent.
+schema_version: 1
+name: ros_core_topics_test
+world:
+  terrain_mode: flat
+vehicle:
+  vehicle_json: audi
+  start:
+    latitude: 43.285134
+    longitude: -89.10192
+    heading_deg: 0.0
+simulation:
+  render: false
+  realtime_factor: 1.0
+  step_size_s: 0.002
+sensors:
+  - name: test_gps
+    type: gps
+    update_rate_hz: 10.0
+    ros: true
+  - name: test_imu
+    type: imu
+    update_rate_hz: 50.0
+    ros: true
+objects: []
+driver_input:
+  mode: native
+feedback:
+  publish_clock: true
+  gating:
+    require_start_signal: false
+  ground_truth:
+    topic: "~/wautosim/ground_truth/odom"
+    rate_hz: 50.0
+    frame_id: map
+    child_frame_id: base_link
+  custom_ground_truth:
+    enabled: true
+    topic: /wautosim_test/custom_ground_truth
+    msg_type: std_msgs/msg/Float64
+    rate_hz: 20.0
+    fields:
+      - msg_field: data
+        quantity: sim_time

@@ -1,0 +1,28 @@
+# Integration fixture: ground truth is held until a start signal arrives.
+# Uses std_msgs/msg/Bool so no stack-specific message package is needed.
+schema_version: 1
+name: start_gating_test
+world:
+  terrain_mode: flat
+vehicle:
+  vehicle_json: audi
+  start:
+    latitude: 43.285134
+    longitude: -89.10192
+    heading_deg: 0.0
+simulation:
+  render: false
+  realtime_factor: 1.0
+  step_size_s: 0.002
+sensors: []
+objects: []
+driver_input:
+  mode: native
+feedback:
+  gating:
+    require_start_signal: true
+    start_topic: /wautosim_test/start_signal
+    start_msg_type: std_msgs/msg/Bool
+    start_field: data
+  ground_truth:
+    rate_hz: 50.0
