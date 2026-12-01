@@ -3,11 +3,13 @@
 ## Purpose and current scope
 
 This repository is the home for WAutoSim simulator tests and future CI/CD
-infrastructure. It contains a pytest runner configuration and a documented test
-skeleton with one Docker-only simulator startup smoke test. The test and Windows
-launcher have passed in the real container, including temporary-file cleanup.
-Use `run-smoke.ps1` for isolated setup from Windows. Do not describe planned checks
-as implemented or passing tests. See tests/README.md for setup and run commands.
+infrastructure. It contains a pytest runner configuration, host-runnable unit
+tests, Docker-only integration tests of the simulator's ROS topics, and one
+Docker-only startup smoke test. Use `run-docker-tests.ps1` (or `run-smoke.ps1`
+for the smoke test alone) for isolated setup from Windows. The current pass/skip
+status is recorded in tests/README.md; camera/lidar and mock-perception tests
+skip in the current container because of missing prerequisites. Do not describe
+skipped or planned checks as passing. See tests/README.md for setup and run commands.
 
 Keep explanations accessible to contributors who are new to testing and DevOps.
 Use the standard folder names and explain their meaning in plain language:
