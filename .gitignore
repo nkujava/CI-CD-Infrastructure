@@ -1,5 +1,29 @@
+# Python environments and caches
 .venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
+
+# Test output
 .pytest_cache/
 reports/
+.coverage
+.coverage.*
+htmlcov/
+*.log
+
+# Simulation output: recordings and generated data stay out of Git (see AGENTS.md)
+*.bag
+*.mcap
+*.db3
+
+# Local secrets and personal settings
+.env
+.claude/settings.local.json
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

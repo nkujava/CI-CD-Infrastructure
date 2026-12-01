@@ -1,0 +1,45 @@
+# Integration fixture: GPU-rendered sensors (camera + lidar) at small sizes.
+schema_version: 1
+name: ros_camera_lidar_test
+world:
+  terrain_mode: flat
+vehicle:
+  vehicle_json: audi
+  start:
+    latitude: 43.285134
+    longitude: -89.10192
+    heading_deg: 0.0
+simulation:
+  render: false
+  realtime_factor: 1.0
+  step_size_s: 0.002
+sensors:
+  - name: test_camera
+    type: camera
+    update_rate_hz: 10.0
+    ros: true
+    mount:
+      xyz: {x: 1.0, y: 0.0, z: 1.4}
+    attrs:
+      width: 320
+      height: 240
+      fov_deg: 90.0
+  - name: test_lidar
+    type: lidar
+    update_rate_hz: 10.0
+    ros: true
+    mount:
+      xyz: {x: 0.0, y: 0.0, z: 2.0}
+    attrs:
+      h_samples: 180
+      v_samples: 8
+      h_fov_deg: 360.0
+      v_fov_min_deg: -20.0
+      v_fov_max_deg: 5.0
+      max_range_m: 50.0
+objects: []
+driver_input:
+  mode: native
+feedback:
+  gating:
+    require_start_signal: false

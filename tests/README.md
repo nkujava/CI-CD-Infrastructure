@@ -4,8 +4,8 @@
 
 | Category | Meaning | Planned example |
 | --- | --- | --- |
-| [Unit](unit/) | Check one function or rule in isolation. | Reject an invalid configuration value. |
-| [Integration](integration/) | Check that components work together. | Observe simulator feedback through ROS. |
+| [Unit](unit/) | Check one function or rule in isolation. | Decide whether a mock object is detected. |
+| [Integration](integration/) | Check that components work together. | Observe simulator topics through ROS. |
 | [Smoke](smoke/) | Make a short, basic check that the system works. | Start the simulator, confirm progress, and shut it down. |
 | [Fixtures](fixtures/) | Provide reusable inputs or setup for tests. | A small configuration shared by several tests. |
 
@@ -62,9 +62,24 @@ python3 -m pytest tests/integration
 python3 -m pytest tests/smoke
 ```
 
-The runner does not start Docker or the simulator automatically. Future tests
-must provide their own setup and cleanup. Running `python3 -m pytest tests`
-selects all categories and is intended for an environment with all prerequisites.
+Pytest does not start Docker. Integration and smoke tests start and stop the
+simulator themselves. Running `python3 -m pytest tests` selects all categories
+and is intended for an environment with all prerequisites.
+
+### Windows launcher for Docker tests
+
+`run-docker-tests.ps1` does the container setup above for you on temporary
+copies of the tests, then cleans up (details in the [smoke guide](smoke/README.md#run-the-test)).
+From the `CICD` workspace directory:
+
+```powershell
+# All tests (unit, integration, smoke)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\CI-CD-Infrastructure\run-docker-tests.ps1
+# One folder or file; separate several targets or pytest options with commas
+powershell -NoProfile -ExecutionPolicy Bypass -File .\CI-CD-Infrastructure\run-docker-tests.ps1 -Target tests/integration,-rs
+```
+
+`run-smoke.ps1` is a shortcut for the startup smoke test only.
 
 ### Useful options
 
@@ -87,10 +102,19 @@ assertion and values involved. Exit code `0` indicates a successful run, `1`
 indicates test failures, and `5` means no tests were collected. Other nonzero
 codes indicate interruption or runner errors.
 
-**Current status:** unit tests are empty, so the default run returns exit code `5`.
-One [startup smoke test](smoke/README.md) launches the real simulator inside Docker;
-it skips outside that environment. A skipped test is not a passing simulation run.
-Follow its guide for exact container setup and execution commands.
+**Current status (2026-11-30):** a full run in the `wautosim-dev` container gave
+29 passed, 4 skipped. Passing: 18 [unit](unit/) checks, the [startup smoke test](smoke/README.md),
+and 10 [integration](integration/) checks of clock, ground truth, custom ground
+truth, GPS, IMU, start-signal gating, and driver input. Skipped because the
+container lacks a prerequisite:
+
+- Camera and lidar (2): the GPU is visible but NVIDIA's OptiX library
+  (`libnvoptix.so.1`) is not, so Chrono cannot render those sensors.
+- Mock object detection (2): `wauto_perception_msgs` from WAutoDrive is not built.
+
+A skipped test is not a passing run. On Windows without Docker, unit tests run
+when the WAutoSim packages are importable (see the [unit guide](unit/README.md));
+everything else skips.
 
 Reference: [pytest configuration](https://docs.pytest.org/en/stable/reference/customize.html)
 and [exit codes](https://docs.pytest.org/en/stable/reference/exit-codes.html).

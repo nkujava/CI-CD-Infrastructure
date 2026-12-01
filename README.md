@@ -9,6 +9,12 @@ and the existing WAutoSim container set up, run from the `CICD` workspace:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\CI-CD-Infrastructure\run-smoke.ps1
 ```
 
+To run every test (unit, integration, smoke) in the container instead:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\CI-CD-Infrastructure\run-docker-tests.ps1
+```
+
 The [smoke-test guide](tests/smoke/README.md) explains the temporary setup and cleanup.
 
 ## Start here
@@ -24,9 +30,11 @@ by what they check:
 | [`tests/fixtures/`](tests/fixtures/) | Small reusable test inputs and shared setup helpers. |
 
 Read the [test guide](tests/README.md) before adding a test. Each folder has its
-own guide identifying implemented tests and examples of future coverage. The
-first [startup smoke test](tests/smoke/README.md) requires the WAutoSim Docker
-environment; unit tests are still empty.
+own guide identifying implemented tests. Unit tests check detection rules, topic
+naming and test scenes without ROS. Integration tests start the simulator in
+Docker and check that its ROS topics publish (clock, ground truth, GPS, IMU,
+camera, lidar, mock object detection) and that start-signal and driver commands
+take effect. See the [current status](tests/README.md#reading-results).
 
 ## What CI/CD means
 

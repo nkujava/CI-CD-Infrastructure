@@ -1,9 +1,13 @@
 # Roadmap
 
 The current milestone provides a documented home for tests and a local pytest
-runner configuration, plus one simulator startup smoke test validated in the
-WAutoSim Docker environment. A Windows launcher handles temporary setup and
-cleanup. No CI/CD automation is implemented yet.
+runner configuration, unit tests, ROS topic integration tests, and a simulator
+startup smoke test validated in the WAutoSim Docker environment. A Windows
+launcher handles temporary setup and cleanup. No CI/CD automation is implemented yet.
+
+Container prerequisites still missing for full coverage: NVIDIA OptiX
+(`libnvoptix.so.1`) for camera/lidar tests, and WAutoDrive's
+`wauto_perception_msgs` for the mock object-detection test.
 
 Future work:
 
